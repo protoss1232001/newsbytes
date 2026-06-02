@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NewsBytes - A clean, engaging daily news summarizer tailored for 8th graders and curious minds. Free to host and easy to read.">
+  <title>NewsBytes | News Summaries for 8th Graders</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- App Header -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="logo-area">
+        <span class="logo-icon">⚡</span>
+        <h1 class="logo-text">News<span>Bytes</span></h1>
+      </div>
+      <p class="tagline">Today's world, explained simply.</p>
+      <div class="header-controls">
+        <button id="theme-toggle" class="control-btn" aria-label="Toggle dark mode">
+          <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation Tabs -->
+  <nav class="app-nav">
+    <div class="nav-container">
+      <button class="nav-tab active" data-tab="feed" id="tab-feed">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
+        Daily Feed
+      </button>
+      <button class="nav-tab" data-tab="simplifier" id="tab-simplifier">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.375 2.625a2.121 2.121 0 1 1 3 3L12 15l-4 1 1-4Z"/></svg>
+        Text Simplifier
+      </button>
+      <button class="nav-tab" data-tab="games" id="tab-games">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m11.5 11.5-6.5 6.5"/><path d="m16 8-2 2"/><path d="m20.5 4.5-5 5"/><path d="m18 14-6 6"/><path d="m21.5 18.5-4-4"/><path d="m18.5 21.5-4-4"/><path d="M10 4 4 10"/><path d="m2 2 20 20"/></svg>
+        Learn & Play
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main View Container -->
+  <main class="main-content container">
+
+    <!-- TAB 1: DAILY FEED -->
+    <section id="view-feed" class="tab-view active">
+      <div class="feed-layout">
+        <!-- Main News Column -->
+        <div class="news-column" id="news-feed-container">
+          <!-- News cards will be dynamically loaded here by app.js -->
+          <div class="loading-spinner-container">
+            <div class="spinner"></div>
+            <p>Loading today's fresh news summaries...</p>
+          </div>
+        </div>
+
+        <!-- Sidebar Widgets -->
+        <aside class="sidebar-column">
+          <!-- Word of the Day -->
+          <div class="glass-card widget-card word-of-the-day-widget">
+            <span class="widget-tag">Word of the Day</span>
+            <div class="word-header">
+              <h3 id="daily-word" class="word-title">Biodiversity</h3>
+              <button id="speak-word" class="icon-only-btn" aria-label="Pronounce word">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              </button>
+            </div>
+            <span class="word-pronunciation" id="daily-word-pronounce">/ˌbaɪ.oʊ.dɪˈvɜːr.sə.ṭi/</span>
+            <span class="word-pos">noun</span>
+            <p class="word-def" id="daily-word-def">The variety of all living things, like plants, animals, and bugs, sharing an ecosystem.</p>
+            <div class="word-example">
+              <strong>Example:</strong> "Protecting the rainforest is important because it has a lot of biodiversity."
+            </div>
+          </div>
+
+          <!-- Micro Trivia Widget -->
+          <div class="glass-card widget-card trivia-widget">
+            <span class="widget-tag">Quick Trivia</span>
+            <h3 class="trivia-question" id="trivia-q">What telescope took the deepest infrared image of the universe?</h3>
+            <div class="trivia-options" id="trivia-opts">
+              <!-- Dynamically populated -->
+              <button class="trivia-opt-btn" data-correct="false">Hubble Telescope</button>
+              <button class="trivia-opt-btn" data-correct="true">James Webb Telescope</button>
+              <button class="trivia-opt-btn" data-correct="false">Kepler Telescope</button>
+            </div>
+            <div class="trivia-feedback hidden" id="trivia-feed">
+              <span class="feedback-icon">🎉</span>
+              <p class="feedback-text">Correct! The James Webb Space Telescope uses infrared cameras to peek past space dust!</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 2: TEXT SIMPLIFIER -->
+    <section id="view-simplifier" class="tab-view">
+      <div class="simplifier-container glass-card">
+        <div class="simplifier-header">
+          <h2>News Simplifier Tool</h2>
+          <p>Paste any complicated news article below, and we'll translate it to an 8th-grade reading level!</p>
+        </div>
+
+        <div class="simplifier-grid">
+          <!-- Input Side -->
+          <div class="simplifier-input-pane">
+            <label for="news-input-text" class="pane-label">Paste Complex Article Text Here</label>
+            <textarea id="news-input-text" placeholder="Example: NASA's cutting-edge James Webb Space Telescope has detected anomalous spectrographic atmospheric chemical profiles on exoplanet J231, indicating potential habitable thresholds..." rows="10"></textarea>
+            <div class="simplifier-controls">
+              <div class="level-selector">
+                <span>Reading Level:</span>
+                <div class="radio-group">
+                  <label><input type="radio" name="read-level" value="6"> 6th Grade</label>
+                  <label><input type="radio" name="read-level" value="8" checked> 8th Grade</label>
+                  <label><input type="radio" name="read-level" value="10"> 10th Grade</label>
+                </div>
+              </div>
+              <button id="simplify-action-btn" class="primary-action-btn">
+                <span>Simplify Now</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Output Side -->
+          <div class="simplifier-output-pane">
+            <div class="pane-label">Simplified Translation</div>
+            <div class="output-content-box" id="simplifier-output-box">
+              <div class="empty-state">
+                <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                <p>Paste text on the left and click "Simplify Now" to generate an easy-to-read translation, vocabulary breakdown, and bullet points!</p>
+              </div>
+              
+              <div id="simplifier-results" class="hidden">
+                <div class="summary-tldr">
+                  <span class="pill tldr-pill">TL;DR</span>
+                  <p id="tldr-text"></p>
+                </div>
+
+                <div class="summary-body">
+                  <h4>Simplified Story</h4>
+                  <p id="simplified-main-text"></p>
+                </div>
+
+                <div class="summary-bullets">
+                  <h4>Key Takeaways</h4>
+                  <ul id="key-points-list"></ul>
+                </div>
+
+                <div class="vocabulary-box">
+                  <h4>Word Bank</h4>
+                  <div class="vocab-words-grid" id="vocab-grid"></div>
+                </div>
+              </div>
+
+              <!-- Loading Indicator -->
+              <div id="simplifier-loading" class="hidden">
+                <div class="pulse-ring"></div>
+                <p>Analyzing sentences and breaking down big words...</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: LEARN & PLAY -->
+    <section id="view-games" class="tab-view">
+      <div class="games-header">
+        <h2>Learn & Play Zone</h2>
+        <p>Challenge yourself, earn points, and build your vocabulary vocabulary!</p>
+      </div>
+
+      <div class="games-grid">
+        <!-- Daily Word Matcher -->
+        <div class="glass-card game-card">
+          <div class="game-card-header">
+            <span class="game-icon">🧩</span>
+            <h3>Vocabulary Matcher</h3>
+          </div>
+          <p>Drag the words to their matching simplified definitions!</p>
+          <div class="matcher-game-area" id="matcher-game">
+            <!-- Populated dynamically -->
+            <div class="matcher-loading">Setting up today's words...</div>
+          </div>
+          <div class="game-status-bar hidden" id="matcher-status">
+            <p id="matcher-feedback"></p>
+            <button id="reset-matcher-btn" class="secondary-action-btn">Play Again</button>
+          </div>
+        </div>
+
+        <!-- News Trivia Champ -->
+        <div class="glass-card game-card">
+          <div class="game-card-header">
+            <span class="game-icon">🏆</span>
+            <h3>News Trivia Challenge</h3>
+          </div>
+          <p>How closely did you read the articles? Take the mega quiz!</p>
+          
+          <div class="mega-quiz-area" id="mega-quiz">
+            <div class="quiz-start-screen" id="quiz-start">
+              <p>Test your knowledge on space, environment, and robots to see if you can score a 100%!</p>
+              <button id="start-mega-quiz" class="primary-action-btn">Start Quiz</button>
+            </div>
+            
+            <div class="quiz-question-screen hidden" id="quiz-q-screen">
+              <div class="quiz-progress">
+                <div class="progress-bar-fill" id="quiz-progress-fill" style="width: 0%"></div>
+              </div>
+              <span id="quiz-q-num">Question 1 of 3</span>
+              <h4 id="quiz-q-text">What is the main danger threatening the coral reefs?</h4>
+              <div class="quiz-options-list" id="quiz-options-container">
+                <!-- Buttons populated dynamically -->
+              </div>
+            </div>
+
+            <div class="quiz-results-screen hidden" id="quiz-results">
+              <h4 class="results-title">Quiz Complete!</h4>
+              <div class="score-display">
+                <span class="score-number" id="quiz-score">3/3</span>
+                <span class="score-label" id="quiz-feedback-label">Awesome Job, News Champ!</span>
+              </div>
+              <p id="quiz-results-summary">You read the news and understood it like a pro. Keep exploring!</p>
+              <button id="retry-mega-quiz" class="secondary-action-btn">Retry Quiz</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Global Footer -->
+  <footer class="app-footer">
+    <div class="footer-container">
+      <p>&copy; 2026 NewsBytes. Designed for learning. Accessible to everyone.</p>
+      <div class="footer-links">
+        <button id="open-hosting-modal" class="text-link-btn">🚀 Host This Page for Free</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Vocabulary Definition Modal (Global Tooltip) -->
+  <div id="vocab-modal" class="modal-overlay hidden" aria-hidden="true">
+    <div class="vocab-modal-content glass-card">
+      <button class="close-modal-btn" id="close-vocab-btn" aria-label="Close modal">&times;</button>
+      <div class="vocab-modal-header">
+        <span class="modal-tag">Vocabulary Link</span>
+        <h3 id="modal-word-title">Biodiversity</h3>
+        <span id="modal-word-pronounce" class="modal-pronunciation">/ˌbaɪ.oʊ.dɪˈvɜːr.sə.ṭi/</span>
+        <span id="modal-word-pos" class="modal-pos">noun</span>
+      </div>
+      <div class="vocab-modal-body">
+        <p id="modal-word-def">The variety of all living things, like plants, animals, and bugs, sharing an ecosystem.</p>
+        <div class="modal-example">
+          <strong>In this story:</strong>
+          <p id="modal-word-context">"Protecting the rainforest is important because it has a lot of biodiversity."</p>
+        </div>
+      </div>
+      <div class="vocab-modal-footer">
+        <button id="modal-speak-btn" class="primary-action-btn">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+          Listen Pronunciation
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hosting Instructions Modal -->
+  <div id="hosting-modal" class="modal-overlay hidden" aria-hidden="true">
+    <div class="hosting-modal-content glass-card">
+      <button class="close-modal-btn" id="close-hosting-btn" aria-label="Close modal">&times;</button>
+      <div class="hosting-modal-header">
+        <h2>🚀 Host NewsBytes for Free!</h2>
+        <p>You can launch this exact website live on the internet in less than 5 minutes for $0.</p>
+      </div>
+      <div class="hosting-modal-body">
+        <div class="hosting-option">
+          <h3>Option 1: Netlify Drag & Drop (Easiest)</h3>
+          <ol>
+            <li>Go to <a href="https://app.netlify.com/drop" target="_blank" rel="noopener">Netlify Drop</a>.</li>
+            <li>Drag and drop the entire <code>school</code> folder containing <code>index.html</code>, <code>styles.css</code>, <code>app.js</code>, and the <code>assets</code> folder.</li>
+            <li>Within seconds, Netlify will deploy your site and give you a free public link (e.g., <code>https://your-site.netlify.app</code>)!</li>
+          </ol>
+        </div>
+
+        <div class="hosting-option">
+          <h3>Option 2: Vercel Drop (Fast & Modern)</h3>
+          <ol>
+            <li>Go to <a href="https://vercel.com/import/project" target="_blank" rel="noopener">Vercel Import</a> (sign up for a free Hobby account).</li>
+            <li>Drag and drop your folder or connect a GitHub repository.</li>
+            <li>Vercel will build and host your webpage for free with high performance.</li>
+          </ol>
+        </div>
+
+        <div class="hosting-option">
+          <h3>Option 3: GitHub Pages (Best for code versioning)</h3>
+          <ol>
+            <li>Create a free account on <a href="https://github.com" target="_blank" rel="noopener">GitHub</a> and create a new repository named <code>newsbytes</code>.</li>
+            <li>Upload your files (<code>index.html</code>, <code>styles.css</code>, <code>app.js</code>, and <code>assets</code> folder).</li>
+            <li>Go to repository <strong>Settings</strong> > <strong>Pages</strong>, choose <strong>Deploy from branch</strong>, select the <strong>main</strong> branch, and click Save.</li>
+            <li>Your site will be live at <code>https://yourusername.github.io/newsbytes/</code>!</li>
+          </ol>
+        </div>
+      </div>
+      <div class="hosting-modal-footer">
+        <button id="close-hosting-footer-btn" class="primary-action-btn">Got it, thanks!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confetti Canvas (For correct answers animation) -->
+  <canvas id="confetti-canvas" class="confetti-canvas"></canvas>
+
+  <!-- Main JavaScript File -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>
